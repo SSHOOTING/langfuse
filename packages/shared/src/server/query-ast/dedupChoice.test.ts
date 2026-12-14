@@ -53,8 +53,8 @@ describe("dedup choice: stated reads compile", () => {
 });
 
 describe("dedup choice: an unstated read throws", () => {
-  const unstated = (item: string) =>
-    new RegExp(`reads ${item} without stating its dedup`);
+  // `toThrow` with a string matches a substring of the error message.
+  const unstated = (item: string) => `reads ${item} without stating its dedup`;
 
   it("names the alias and every fix", () => {
     expect(check(db().selectFrom("scores as s").select("s.id"))).toThrow(
