@@ -358,7 +358,10 @@ export const buildEventsObservationRowSelection = ({
           scoreRowsFilter,
         }),
       )
-      .leftJoin("scores_agg AS s", "ON s.observation_id = e.span_id");
+      .leftJoin(
+        "scores_agg AS s",
+        "ON s.observation_id = e.span_id AND s.trace_id = e.trace_id",
+      );
   }
 
   if (needsTraceScores) {

@@ -525,4 +525,11 @@ describe("buildEventsObservationRowSelection", () => {
     expect(query).toMatch(/\bnot\b/i);
     expect(Object.values(params)).toContainEqual(["GENERATION"]);
   });
+  it("joins observation scores on the trace as well as the span", () => {
+    const { query } = buildSelection({ filter: [scoreFilter] });
+
+    expect(normalizeSql(query)).toContain(
+      "s.observation_id = e.span_id AND s.trace_id = e.trace_id",
+    );
+  });
 });
